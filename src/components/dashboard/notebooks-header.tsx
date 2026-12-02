@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDashboardStore } from "@/stores";
 
 export function NotebooksHeader() {

@@ -1,11 +1,12 @@
 "use client";
 
+import { Icon } from "@iconify/react";
+import { getStudioArtifactStatus } from "@/lib/studio/studio-artifact-status";
 import type {
   NotebookSourceRef,
   StudioArtifactItem,
   StudioArtifactViewMode,
 } from "@/types";
-import { getStudioArtifactStatus } from "@/lib/studio/studio-artifact-status";
 import { AudioOverviewViewer } from "./viewers/audio-overview-viewer";
 import { DataTableViewer } from "./viewers/data-table-viewer";
 import { FlashcardsViewer } from "./viewers/flashcards-viewer";
@@ -14,7 +15,6 @@ import { NoteViewer } from "./viewers/note-viewer";
 import { QuizViewer } from "./viewers/quiz-viewer";
 import { ReportViewer } from "./viewers/report-viewer";
 import { VisualFlowViewer } from "./viewers/visual-flow-viewer";
-import { Icon } from "@iconify/react";
 
 export function StudioArtifactViewer({
   artifact,

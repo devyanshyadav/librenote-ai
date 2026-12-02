@@ -3,6 +3,8 @@
 import { Download, MessageSquareQuote, Search, Table2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { DataTableCellView } from "@/components/studio/viewers/data-table/data-table-cell-view";
+import { DataTableColumnHeader } from "@/components/studio/viewers/data-table/data-table-column-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,22 +14,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DataTableCellView } from "@/components/studio/viewers/data-table/data-table-cell-view";
-import { DataTableColumnHeader } from "@/components/studio/viewers/data-table/data-table-column-header";
 import {
   buildDataTableRowChatPrompt,
+  type DataTableSort,
+  type DataTableSourceRef,
   downloadDataTableCsv,
   filterDataTableRows,
   formatEnumLabel,
   getCellPlainText,
   getDataTableSourceRefs,
+  type NormalizedDataTableRow,
   normalizeDataTableContent,
   resolveCellSourceId,
   resolveSourceTitle,
   sortDataTableRows,
-  type DataTableSort,
-  type DataTableSourceRef,
-  type NormalizedDataTableRow,
 } from "@/lib/studio/data-table-utils";
 import { cn } from "@/lib/utils";
 import { useCitationStore } from "@/stores/citation.store";

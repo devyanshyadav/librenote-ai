@@ -12,12 +12,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { DEFAULT_KOKORO_AUDIO_LANGUAGE } from "@/lib/constants/kokoro.constants";
 import {
   DATA_TABLE_DETAIL_LEVEL_OPTIONS,
   DATA_TABLE_FORMAT_OPTIONS,
   DATA_TABLE_LANGUAGE_OPTIONS,
 } from "@/lib/studio/data-table-options";
-import { DEFAULT_KOKORO_AUDIO_LANGUAGE } from "@/lib/constants/kokoro.constants";
 import { cn } from "@/lib/utils";
 import type {
   AudioLanguage,

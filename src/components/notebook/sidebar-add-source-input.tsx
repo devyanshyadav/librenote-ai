@@ -4,13 +4,13 @@ import { ChevronDown, Link2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { FetchLoader } from "@/components/ui/fetch-loader";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FetchLoader } from "@/components/ui/fetch-loader";
 import { Input } from "@/components/ui/input";
 import { useImportLinkSource } from "@/tanstack/queries/source.query";
 import { detectLinkSourceType } from "@/utils/sources/source-url";

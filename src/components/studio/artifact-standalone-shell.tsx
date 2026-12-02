@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowLeft, Link2, Printer } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { formatStudioArtifactType } from "@/components/studio/studio-config";
 import { Button } from "@/components/ui/button";

@@ -1,6 +1,5 @@
 import type { RerankingModelV4 } from "@ai-sdk/provider";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
-import { getOpenRouterApiKey } from "@/lib/ai/openrouter-config";
 import { embed, rerank } from "ai";
 import { and, cosineDistance, desc, eq, gt, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
@@ -9,6 +8,7 @@ import {
   sources as sourcesTable,
 } from "@/db/schema";
 import { getEmbeddingModel } from "@/lib/ai/openrouter";
+import { getOpenRouterApiKey } from "@/lib/ai/openrouter-config";
 import {
   RagSearchLog,
   summarizeRetrievedChunks,

@@ -2,8 +2,8 @@ import "pdf-parse/worker";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PDFParse } from "pdf-parse";
 import { CanvasFactory, getData } from "pdf-parse/worker";
-import { PDF_FIGURE_UPLOAD_CONCURRENCY } from "@/lib/constants";
 import type { DocumentIngestUnit } from "@/lib/chunks/ingest-drafts";
+import { PDF_FIGURE_UPLOAD_CONCURRENCY } from "@/lib/constants";
 import { runWithConcurrency } from "@/utils/async/run-with-concurrency";
 import { sanitizeSourceText } from "@/utils/sources/sanitize-source-text";
 

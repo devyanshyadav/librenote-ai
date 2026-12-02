@@ -2,12 +2,14 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
 import { notebooks } from "@/db/schema";
-import { getSelectedNotebookSourceIds } from "@/lib/sources/source.service";
-import { ensureSourceDigest } from "@/lib/sources/source.service";
-import { formatSectionNotesForModel } from "@/lib/sources/source-section-notes";
 import { generateStructuredOutput } from "@/lib/ai/generate-structured-output";
-import { truncateForLog } from "@/lib/studio/studio-journey-log-details";
+import {
+  ensureSourceDigest,
+  getSelectedNotebookSourceIds,
+} from "@/lib/sources/source.service";
+import { formatSectionNotesForModel } from "@/lib/sources/source-section-notes";
 import type { StudioJourneyLog } from "@/lib/studio/studio-journey-log";
+import { truncateForLog } from "@/lib/studio/studio-journey-log-details";
 import type { NotebookBrief, SourceNote, StudioBriefCache } from "@/types";
 import { runWithConcurrency } from "@/utils/async/run-with-concurrency";
 

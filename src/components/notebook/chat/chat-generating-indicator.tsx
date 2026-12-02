@@ -1,7 +1,7 @@
 "use client";
 
-import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Icon } from "@iconify/react";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 
 export function ChatGeneratingIndicator() {
   return (

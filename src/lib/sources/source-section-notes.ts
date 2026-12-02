@@ -1,4 +1,4 @@
-import { sourceSectionNotesSchema, type SourceSectionNotes } from "@/types";
+import { type SourceSectionNotes, sourceSectionNotesSchema } from "@/types";
 
 const SECTION_NOTES_PREFIX = "<source-sections";
 

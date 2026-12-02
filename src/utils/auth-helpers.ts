@@ -26,4 +26,3 @@ export async function getAuthenticatedUser(): Promise<User | null> {
     return null;
   }
 }
-

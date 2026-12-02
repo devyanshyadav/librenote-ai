@@ -4,9 +4,9 @@
 
 Security fixes are provided for the latest release on the `main` branch.
 
-| Version | Supported |
-|---------|-----------|
-| Latest `main` | Yes |
+| Version            | Supported   |
+| ------------------ | ----------- |
+| Latest `main`      | Yes         |
 | Older tags / forks | Best effort |
 
 ## Reporting a vulnerability

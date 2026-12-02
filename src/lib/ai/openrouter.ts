@@ -1,11 +1,11 @@
 import { createOpenAI } from "@ai-sdk/openai";
+import { getOpenRouterApiKey } from "@/lib/ai/openrouter-config";
 import {
   EMBEDDING_MODEL_ID,
   IMAGE_MODEL_ID,
   TRANSCRIPTION_MODEL_ID,
   TTS_MODEL_ID,
 } from "@/lib/constants";
-import { getOpenRouterApiKey } from "@/lib/ai/openrouter-config";
 
 export { getChatModel } from "@/lib/ai/chat-model";
 

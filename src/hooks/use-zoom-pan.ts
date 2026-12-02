@@ -43,7 +43,9 @@ export function useZoomPan(options: ZoomPanOptions = {}) {
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
     const direction = e.deltaY < 0 ? 1 : -1;
-    setZoom((z) => Math.min(Math.max(z + direction * zoomSpeed, minZoom), maxZoom));
+    setZoom((z) =>
+      Math.min(Math.max(z + direction * zoomSpeed, minZoom), maxZoom),
+    );
   };
 
   const reset = () => {

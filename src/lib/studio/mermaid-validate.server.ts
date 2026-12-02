@@ -9,8 +9,8 @@ import "server-only";
 import { type ChildProcess, spawn } from "node:child_process";
 import { statSync } from "node:fs";
 import path from "node:path";
-import type { VisualFlowDiagramType } from "@/lib/studio/visual-flow.constants";
 import { stripMermaidFences } from "@/lib/studio/mermaid-utils";
+import type { VisualFlowDiagramType } from "@/lib/studio/visual-flow.constants";
 
 export type MermaidValidationResult =
   | { valid: true; diagramType: string }
@@ -191,7 +191,9 @@ class MermaidValidatorWorker {
         resolve(response);
       });
 
-      const wrote = this.child?.stdin?.write(`${JSON.stringify({ id, code })}\n`);
+      const wrote = this.child?.stdin?.write(
+        `${JSON.stringify({ id, code })}\n`,
+      );
 
       if (wrote === false) {
         clearTimeout(timeout);

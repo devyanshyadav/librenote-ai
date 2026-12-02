@@ -1,15 +1,15 @@
+import { AppError, toUserFacingError } from "@/lib/app-error";
 import { commitSourceIngest } from "@/lib/sources/source-ingest/commit";
 import { resolveSourceTitle } from "@/lib/sources/source-ingest/types";
-import { AppError, toUserFacingError } from "@/lib/app-error";
-import type { CreatePendingSourceResult } from "@/utils/sources/ingest-source";
+import { extractPdfDocument } from "@/utils/documents/pdf-document";
 import { fetchPdfBuffer } from "@/utils/sources/fetch-pdf-content";
 import { fetchWebContent } from "@/utils/sources/fetch-web-content";
 import { fetchYouTubeTranscript } from "@/utils/sources/fetch-youtube-transcript";
-import { extractPdfDocument } from "@/utils/documents/pdf-document";
+import type { CreatePendingSourceResult } from "@/utils/sources/ingest-source";
 import {
   detectLinkSourceType,
-  resolveArxivPdfUrl,
   type LinkSourceType,
+  resolveArxivPdfUrl,
 } from "@/utils/sources/source-url";
 
 async function ingestPdfFromUrl(input: {

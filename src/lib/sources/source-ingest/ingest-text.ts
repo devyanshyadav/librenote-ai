@@ -1,9 +1,9 @@
+import { AppError } from "@/lib/app-error";
 import { commitSourceIngest } from "@/lib/sources/source-ingest/commit";
 import {
   getDefaultTextNoteTitle,
   resolveSourceTitle,
 } from "@/lib/sources/source-ingest/types";
-import { AppError } from "@/lib/app-error";
 import type { CreatePendingSourceResult } from "@/utils/sources/ingest-source";
 
 export async function ingestTextSource(input: {

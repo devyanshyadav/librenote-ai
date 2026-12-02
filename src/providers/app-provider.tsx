@@ -2,8 +2,8 @@
 
 import type { User } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { createClient } from "@/lib/supabase/client";
 import { ThemeProvider } from "./theme-provider";
 
 interface AppContextType {

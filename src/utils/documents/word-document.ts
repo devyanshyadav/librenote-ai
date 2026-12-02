@@ -2,11 +2,11 @@ import { parseHTML } from "linkedom";
 import mammoth from "mammoth";
 import WordExtractor from "word-extractor";
 import type { DocumentIngestUnit } from "@/lib/chunks/ingest-drafts";
-import type { ExtractPdfDocumentResult } from "@/utils/documents/pdf-document";
 import {
   extractEmbeddedImages,
   isOfficeOpenXmlBuffer,
 } from "@/utils/documents/office-buffer";
+import type { ExtractPdfDocumentResult } from "@/utils/documents/pdf-document";
 import { sanitizeSourceText } from "@/utils/sources/sanitize-source-text";
 
 const legacyDocExtractor = new WordExtractor();

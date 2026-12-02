@@ -1,14 +1,14 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
 import {
-  CheckCircle2,
   AlertCircle,
   AlertTriangle,
+  CheckCircle2,
   Info,
   RefreshCw,
 } from "lucide-react";
+import { useState } from "react";
 import { Toaster } from "sonner";
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {

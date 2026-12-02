@@ -5,23 +5,23 @@ import type { Source } from "@/db/schema";
 import { documentChunks, sources } from "@/db/schema";
 import { getEmbeddingModel } from "@/lib/ai/openrouter";
 import { getErrorMessage } from "@/lib/app-error";
-import { createClient } from "@/lib/supabase/server";
+import type { IngestChunkDraft } from "@/lib/chunks/ingest-drafts";
+import { loadIngestChunkDrafts } from "@/lib/chunks/ingest-drafts";
 import {
   SOURCE_DB_INSERT_BATCH_SIZE,
   SOURCE_EMBED_BATCH_SIZE,
   SOURCE_EMBED_MAX_RETRIES,
   SOURCE_EMBEDDING_DIMENSIONS,
 } from "@/lib/constants";
+import { createClient } from "@/lib/supabase/server";
 import type {
   EmbedSourceBatchResult,
   SourceChunkMetadata,
   SourceIngestStatus,
   SourceMetadata,
 } from "@/types";
-import type { IngestChunkDraft } from "@/lib/chunks/ingest-drafts";
-import { loadIngestChunkDrafts } from "@/lib/chunks/ingest-drafts";
-import { prepareSourceText } from "@/utils/sources/prepare-source-text";
 import { retryAsync } from "@/utils/async/retry-async";
+import { prepareSourceText } from "@/utils/sources/prepare-source-text";
 import { sanitizeSourceText } from "@/utils/sources/sanitize-source-text";
 import { iterateTextChunks, type TextChunkSlice } from "@/utils/text-splitter";
 

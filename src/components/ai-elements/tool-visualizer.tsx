@@ -1,7 +1,7 @@
 "use client";
 
+import { Activity, CheckCircle2, User } from "lucide-react";
 import React, { useState } from "react";
-import { Activity, User, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ─── Dosage Slider Card ──────────────────────────────────────────────────────

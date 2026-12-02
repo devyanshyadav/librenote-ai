@@ -5,8 +5,8 @@ import type {
 import { extractPdfDocument } from "@/utils/documents/pdf-document";
 import { extractPlainTextDocument } from "@/utils/documents/plain-text-document";
 import { extractSpreadsheetDocument } from "@/utils/documents/spreadsheet-document";
-import { getFileExtension } from "@/utils/sources/source-file";
 import { extractWordDocument } from "@/utils/documents/word-document";
+import { getFileExtension } from "@/utils/sources/source-file";
 
 const PROFILES: DocumentIngestProfile[] = [
   {

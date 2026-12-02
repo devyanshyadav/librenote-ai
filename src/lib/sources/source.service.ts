@@ -3,13 +3,13 @@ import { and, asc, count, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import type { Source } from "@/db/schema";
 import { documentChunks, notebooks, sources } from "@/db/schema";
+import { SOURCE_BULK_URL_CONCURRENCY } from "@/lib/constants";
+import { assertNotebookOwner } from "@/lib/notebooks/notebook.service";
 import {
   ingestLinkSource,
   ingestTextSource,
   ingestUploadedFile,
 } from "@/lib/sources/source-ingest";
-import { SOURCE_BULK_URL_CONCURRENCY } from "@/lib/constants";
-import { assertNotebookOwner } from "@/lib/notebooks/notebook.service";
 import {
   getSourceSectionNotes,
   hasValidSourceSectionNotes,
@@ -41,8 +41,8 @@ import {
   getSourceSummaryStatus,
   sourceMetadataSchema,
 } from "@/types";
-import { embedNextSourceBatch } from "@/utils/sources/ingest-source";
 import { runWithConcurrency } from "@/utils/async/run-with-concurrency";
+import { embedNextSourceBatch } from "@/utils/sources/ingest-source";
 import { splitTextIntoChunks } from "@/utils/text-splitter";
 
 const sourceListSelect = {

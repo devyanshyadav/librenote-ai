@@ -7,10 +7,7 @@ export function isStudioArtifactGenerationTimedOut(
   now = Date.now(),
 ): boolean {
   const startedAt = Date.parse(createdAt);
-  return (
-    !Number.isNaN(startedAt) &&
-    now - startedAt >= GENERATION_TIMEOUT_MS
-  );
+  return !Number.isNaN(startedAt) && now - startedAt >= GENERATION_TIMEOUT_MS;
 }
 
 export function getStudioArtifactStatus(

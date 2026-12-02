@@ -1,26 +1,19 @@
 "use client";
 
 import { X } from "lucide-react";
-import {
-  useSourceDetail,
-  useNotebookSources,
-} from "@/tanstack/queries/source.query";
 import type { ReactNode } from "react";
 import { useCallback, useLayoutEffect } from "react";
 import { toast } from "sonner";
+import { AppSidebar } from "@/components/app-sidebar";
 import { SourceTypeIcon } from "@/components/notebook/source-type-icon";
 import { SourceViewer } from "@/components/notebook/source-viewer";
 import { SourcesPanel } from "@/components/notebook/sources-panel";
 import {
-  StudioPanel,
   StudioArtifactViewHeader,
   StudioArtifactViewPanel,
+  StudioPanel,
 } from "@/components/studio/studio-panel";
-import { useStudioStore } from "@/stores/studio.store";
-import { AppSidebar } from "@/components/app-sidebar";
 import { Button } from "@/components/ui/button";
-import { useElementFullscreen } from "@/hooks/use-element-fullscreen";
-import { cn } from "@/lib/utils";
 import {
   SidebarInset,
   SidebarMenu,
@@ -28,7 +21,14 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useElementFullscreen } from "@/hooks/use-element-fullscreen";
+import { cn } from "@/lib/utils";
 import { useCitationStore } from "@/stores/citation.store";
+import { useStudioStore } from "@/stores/studio.store";
+import {
+  useNotebookSources,
+  useSourceDetail,
+} from "@/tanstack/queries/source.query";
 
 function SidebarPanelHeader({
   title,
@@ -143,7 +143,8 @@ export function NotebookRightSidebar({ notebookId }: { notebookId: string }) {
   }, [toggle]);
 
   const selectedReadyCount = sources.filter(
-    (source: NotebookSourceListItem) => source.isSelected && source.ingestStatus === "ready",
+    (source: NotebookSourceListItem) =>
+      source.isSelected && source.ingestStatus === "ready",
   ).length;
 
   const headerTitle = (

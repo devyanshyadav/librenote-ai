@@ -1,5 +1,5 @@
-import type { QuizContent } from "@/types";
 import { getSourceColor } from "@/lib/studio/flashcard-study";
+import type { QuizContent } from "@/types";
 
 export type QuizFilterId = "all" | `source:${string}`;
 

@@ -44,9 +44,14 @@ function setupBrowserGlobals() {
   // nodes and edges; for validation we don't need them to be *accurate*,
   // just present and non-zero so downstream math doesn't divide by zero
   // or dereference `undefined`.
-  const getBBoxStub = function () {
-    return { x: 0, y: 0, width: 100, height: 100, w: 100, h: 100 };
-  };
+  const getBBoxStub = () => ({
+    x: 0,
+    y: 0,
+    width: 100,
+    height: 100,
+    w: 100,
+    h: 100,
+  });
   window.SVGElement.prototype.getBBox = getBBoxStub;
   if (window.SVGGraphicsElement) {
     window.SVGGraphicsElement.prototype.getBBox = getBBoxStub;
@@ -54,16 +59,26 @@ function setupBrowserGlobals() {
   window.SVGElement.prototype.getComputedTextLength = function () {
     return (this.textContent || "").length * 8;
   };
-  window.SVGElement.prototype.getScreenCTM = function () {
-    return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-  };
+  window.SVGElement.prototype.getScreenCTM = () => ({
+    a: 1,
+    b: 0,
+    c: 0,
+    d: 1,
+    e: 0,
+    f: 0,
+  });
 
   // linkedom leaves clientWidth/clientHeight/offsetWidth/offsetHeight as
   // `undefined`. Cytoscape (mermaid's mindmap layout engine) computes a
   // bounding box from these via parseFloat(getComputedStyle(...)), and
   // undefined/NaN there makes cytoscape's makeBoundingBox() silently
   // return undefined, crashing with "reading 'h' of undefined".
-  for (const prop of ["clientWidth", "clientHeight", "offsetWidth", "offsetHeight"]) {
+  for (const prop of [
+    "clientWidth",
+    "clientHeight",
+    "offsetWidth",
+    "offsetHeight",
+  ]) {
     Object.defineProperty(window.HTMLElement.prototype, prop, {
       configurable: true,
       get() {
@@ -107,7 +122,12 @@ function setupBrowserGlobals() {
   });
 
   // --- misc browser globals mermaid touches during render -------------
-  window.screen = { width: 1920, height: 1080, availWidth: 1920, availHeight: 1080 };
+  window.screen = {
+    width: 1920,
+    height: 1080,
+    availWidth: 1920,
+    availHeight: 1080,
+  };
   globalThis.screen = window.screen;
 
   window.matchMedia = (query) => ({
@@ -180,9 +200,8 @@ function setupBrowserGlobals() {
     setLineDash: noop,
     getLineDash: () => [],
   };
-  window.HTMLCanvasElement.prototype.getContext = function (type) {
-    return type === "2d" ? fakeCanvasContext : null;
-  };
+  window.HTMLCanvasElement.prototype.getContext = (type) =>
+    type === "2d" ? fakeCanvasContext : null;
 }
 
 async function bootstrapMermaid() {
@@ -210,10 +229,16 @@ function writeResponse(response) {
 // haven't hit in testing should not be allowed to kill a worker that may
 // have other in-flight or future requests. Log and keep going instead.
 process.on("uncaughtException", (error) => {
-  console.error("[mermaid-validator] uncaught exception (worker staying alive):", error);
+  console.error(
+    "[mermaid-validator] uncaught exception (worker staying alive):",
+    error,
+  );
 });
 process.on("unhandledRejection", (reason) => {
-  console.error("[mermaid-validator] unhandled rejection (worker staying alive):", reason);
+  console.error(
+    "[mermaid-validator] unhandled rejection (worker staying alive):",
+    reason,
+  );
 });
 
 const mermaid = await bootstrapMermaid();

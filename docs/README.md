@@ -26,11 +26,11 @@ Technical reference for installing, configuring, and running LibreNote AI.
 
 ## Prerequisites
 
-| Requirement | Notes |
-|-------------|--------|
-| [Docker Desktop](https://docs.docker.com/get-docker/) | Must be **running** before setup |
-| [Bun](https://bun.sh) | Package manager and runtime |
-| Supabase CLI | Included as a dev dependency — no separate install |
+| Requirement                                           | Notes                                              |
+| ----------------------------------------------------- | -------------------------------------------------- |
+| [Docker Desktop](https://docs.docker.com/get-docker/) | Must be **running** before setup                   |
+| [Bun](https://bun.sh)                                 | Package manager and runtime                        |
+| Supabase CLI                                          | Included as a dev dependency — no separate install |
 
 Works on **macOS, Linux, and Windows** (Docker Desktop + Bun).
 
@@ -73,22 +73,22 @@ flowchart LR
   E --> F[Start + open browser]
 ```
 
-| Step | Action |
-|------|--------|
-| Dependencies | `bun install` |
-| Infrastructure | Docker check → `supabase start` (skips if already running) |
-| Environment | Updates `.env.local` managed keys |
-| Database | `CREATE EXTENSION vector` → `supabase/seed.sql` → `drizzle-kit push --force` |
-| Build & launch | `bun run build` → `bun start` → poll port 3000 → open browser |
+| Step           | Action                                                                       |
+| -------------- | ---------------------------------------------------------------------------- |
+| Dependencies   | `bun install`                                                                |
+| Infrastructure | Docker check → `supabase start` (skips if already running)                   |
+| Environment    | Updates `.env.local` managed keys                                            |
+| Database       | `CREATE EXTENSION vector` → `supabase/seed.sql` → `drizzle-kit push --force` |
+| Build & launch | `bun run build` → `bun start` → poll port 3000 → open browser                |
 
 **Ports used:** `54320–54324` for this project's Supabase stack only. Setup does not stop unrelated Docker containers, but will reclaim those ports from other **local Supabase stacks** if needed.
 
 ### Setup flags
 
-| Flag | Effect |
-|------|--------|
+| Flag                      | Effect                                            |
+| ------------------------- | ------------------------------------------------- |
 | `--no-dev` / `--no-start` | Finish setup without building or starting the app |
-| `--skip-supabase` | Database-only mode (used by `setup:db`) |
+| `--skip-supabase`         | Database-only mode (used by `setup:db`)           |
 
 ```bash
 bun run setup --no-dev    # setup only, then run bun dev yourself
@@ -99,39 +99,39 @@ bun run setup:db          # same as setup --skip-supabase
 
 ## Development vs production
 
-| Mode | When to use | Command |
-|------|-------------|---------|
-| **Production** (default after setup) | First install, testing prod build | `bun run setup` |
-| **Development** | Day-to-day coding, hot reload | `bun run setup --no-dev` then `bun dev` |
-| **Production manual** | After code changes in prod | `bun run build && bun start` |
+| Mode                                 | When to use                       | Command                                 |
+| ------------------------------------ | --------------------------------- | --------------------------------------- |
+| **Production** (default after setup) | First install, testing prod build | `bun run setup`                         |
+| **Development**                      | Day-to-day coding, hot reload     | `bun run setup --no-dev` then `bun dev` |
+| **Production manual**                | After code changes in prod        | `bun run build && bun start`            |
 
 ---
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `bun run setup` | Full local setup → build → start → open browser |
-| `bun run setup --no-dev` | Setup without building or starting |
-| `bun run setup:db` | Database sync only (cloud or existing local Supabase) |
-| `bun dev` | Next.js dev server (hot reload) |
-| `bun run build` | Production build |
-| `bun start` | Start production server |
-| `bun run supabase:status` | Local Supabase URLs and keys |
-| `bun run supabase:stop` | Stop local Supabase containers |
-| `bun run db:push` | Push Drizzle schema manually |
-| `bun run db:studio` | Open Drizzle Studio |
-| `bun run lint` | Run Biome checks |
-| `bun run format` | Format with Biome |
+| Command                   | Description                                           |
+| ------------------------- | ----------------------------------------------------- |
+| `bun run setup`           | Full local setup → build → start → open browser       |
+| `bun run setup --no-dev`  | Setup without building or starting                    |
+| `bun run setup:db`        | Database sync only (cloud or existing local Supabase) |
+| `bun dev`                 | Next.js dev server (hot reload)                       |
+| `bun run build`           | Production build                                      |
+| `bun start`               | Start production server                               |
+| `bun run supabase:status` | Local Supabase URLs and keys                          |
+| `bun run supabase:stop`   | Stop local Supabase containers                        |
+| `bun run db:push`         | Push Drizzle schema manually                          |
+| `bun run db:studio`       | Open Drizzle Studio                                   |
+| `bun run lint`            | Run Biome checks                                      |
+| `bun run format`          | Format with Biome                                     |
 
 ---
 
 ## Local services
 
-| Service | URL |
-|---------|-----|
-| App | http://localhost:3000 |
-| Supabase Studio | http://127.0.0.1:54323 |
+| Service           | URL                    |
+| ----------------- | ---------------------- |
+| App               | http://localhost:3000  |
+| Supabase Studio   | http://127.0.0.1:54323 |
 | Local email inbox | http://127.0.0.1:54324 |
 
 ---
@@ -140,12 +140,12 @@ bun run setup:db          # same as setup --skip-supabase
 
 Copy [`.env.example`](../.env.example) to `.env.local`, or let `bun run setup` generate it for local development.
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase anon/public key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` also works) |
-| `DATABASE_URL` | Yes | Postgres connection string (direct or session pooler) |
-| `OPENROUTER_API_KEY` | No | Chat, embeddings, reranking, and studio |
+| Variable                               | Required | Description                                                           |
+| -------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Yes      | Supabase project URL                                                  |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes      | Supabase anon/public key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` also works) |
+| `DATABASE_URL`                         | Yes      | Postgres connection string (direct or session pooler)                 |
+| `OPENROUTER_API_KEY`                   | No       | Chat, embeddings, reranking, and studio                               |
 
 `OPENROUTER_API_KEY` is optional during setup. Add it when you need AI features — the app shows a hint in the header until then.
 
@@ -184,14 +184,14 @@ bun dev
 
 ## Tech stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | Next.js 16.3 (App Router) |
-| Auth & storage | Supabase |
-| Database | PostgreSQL + pgvector |
-| ORM | Drizzle |
-| AI routing | OpenRouter (LLM, embeddings, rerank) |
-| Lint / format | Biome |
+| Layer          | Technology                           |
+| -------------- | ------------------------------------ |
+| Framework      | Next.js 16.3 (App Router)            |
+| Auth & storage | Supabase                             |
+| Database       | PostgreSQL + pgvector                |
+| ORM            | Drizzle                              |
+| AI routing     | OpenRouter (LLM, embeddings, rerank) |
+| Lint / format  | Biome                                |
 
 ### Source ingestion (supported formats)
 

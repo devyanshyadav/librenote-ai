@@ -1,14 +1,15 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import { ChevronDown, ImageIcon, Sparkles } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { MessageResponse } from "@/components/ai-elements/message";
-import { FetchLoader } from "@/components/ui/fetch-loader";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { FetchLoader } from "@/components/ui/fetch-loader";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -24,7 +25,6 @@ import {
   useSourceDetail,
 } from "@/tanstack/queries/source.query";
 import type { SourceChunk, SourceDetail } from "@/types";
-import { Icon } from "@iconify/react";
 
 function SourceChunkContent({
   chunk,

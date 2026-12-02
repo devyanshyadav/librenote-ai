@@ -166,11 +166,11 @@ FormMessage.displayName = "FormMessage";
 
 export {
   Form,
+  FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
-  FormControl,
-  FormDescription,
   FormMessage,
   useFormField,
 };

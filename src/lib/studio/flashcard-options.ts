@@ -1,6 +1,6 @@
 import type {
-  FlashcardDifficulty,
   FlashcardDeckSize,
+  FlashcardDifficulty,
   StudioGenerateOptions,
 } from "@/types";
 

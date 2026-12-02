@@ -1,10 +1,10 @@
+import { buildWordTimings } from "@/lib/studio/audio-overview-sync";
 import type {
   AudioOverviewContent,
   AudioOverviewPlayback,
   AudioOverviewSpeaker,
   AudioOverviewTimelineSegment,
 } from "@/types";
-import { buildWordTimings } from "@/lib/studio/audio-overview-sync";
 
 const BYTES_PER_SAMPLE = 2;
 const SPEAKER_GAP_MS = 400;

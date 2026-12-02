@@ -1,6 +1,8 @@
 "use client";
 
 import { AlertCircle, ArrowLeft } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -9,8 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
 
 const AuthErrorContent = () => {
   const router = useRouter();

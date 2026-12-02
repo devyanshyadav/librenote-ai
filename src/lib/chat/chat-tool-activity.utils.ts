@@ -1,6 +1,6 @@
 import type { ChatStatus } from "ai";
-import { extractCitationAnnotationsFromMessage } from "@/lib/chunks/citation-annotations";
 import { getChatMessageText } from "@/lib/chat/message-utils";
+import { extractCitationAnnotationsFromMessage } from "@/lib/chunks/citation-annotations";
 import type { NotebookChatUIMessage, NotebookSourceListItem } from "@/types";
 
 const MAX_SOURCE_ICONS = 5;

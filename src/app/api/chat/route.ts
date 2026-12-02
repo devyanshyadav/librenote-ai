@@ -22,18 +22,18 @@ import {
   getNotebookSourceCatalog,
 } from "@/lib/chat/notebook-source-catalog.service";
 import { RagSearchLog } from "@/lib/chunks/rag-search-log";
-import { getSelectedNotebookSourceIds } from "@/lib/sources/source.service";
 import { createSearchContextTool } from "@/lib/chunks/search-context.tool";
 import {
   NOTEBOOK_CHAT_MAX_AGENT_STEPS,
   NOTEBOOK_CHAT_MAX_OUTPUT_TOKENS,
 } from "@/lib/constants/chat.constants";
 import { assertNotebookOwner } from "@/lib/notebooks/notebook.service";
+import { getSelectedNotebookSourceIds } from "@/lib/sources/source.service";
 import { generateUUID } from "@/lib/utils";
 import {
-  notebookChatRequestIdSchema,
   type NotebookChatRequest,
   type NotebookChatUIMessage,
+  notebookChatRequestIdSchema,
 } from "@/types";
 import { getAuthenticatedUserOrThrow } from "@/utils/auth-helpers";
 
@@ -127,7 +127,10 @@ export async function POST(request: Request) {
     }
 
     if (isAppError(error)) {
-      return Response.json({ error: error.message }, { status: error.statusCode });
+      return Response.json(
+        { error: error.message },
+        { status: error.statusCode },
+      );
     }
 
     const message = getErrorMessage(error);

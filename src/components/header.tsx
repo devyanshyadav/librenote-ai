@@ -1,12 +1,13 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import { Laptop, Moon, Plus, Sun, LogOut, KeyRound } from "lucide-react";
+import { Icon } from "@iconify/react";
+import { KeyRound, Laptop, LogOut, Moon, Plus, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import Logo from "@/components/logo";
-import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,14 +21,12 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useApp } from "@/providers/app-provider";
-import { useNotebookCreate } from "@/hooks/use-notebook-create";
 import { FetchLoader } from "@/components/ui/fetch-loader";
-import { createClient } from "@/lib/supabase/client";
+import { useNotebookCreate } from "@/hooks/use-notebook-create";
 import { OPENROUTER_KEYS_URL } from "@/lib/ai/openrouter-config";
-
 import { APP_GITHUB_URL } from "@/lib/constants/brand.constants";
-import { Icon } from "@iconify/react";
+import { createClient } from "@/lib/supabase/client";
+import { useApp } from "@/providers/app-provider";
 
 type HeaderProps = {
   showOpenRouterHint?: boolean;

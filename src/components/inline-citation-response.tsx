@@ -1,7 +1,6 @@
 "use client";
 
 import React, { memo, useMemo } from "react";
-import type { NotebookChatUIMessage } from "@/types";
 import { MessageResponse } from "@/components/ai-elements/message";
 import {
   Tooltip,
@@ -10,8 +9,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { buildCitationSourceList } from "@/lib/chunks/citation-annotations";
-import { useCitationSourcesStore } from "@/stores/citation-sources.store";
 import { useCitationStore } from "@/stores/citation.store";
+import { useCitationSourcesStore } from "@/stores/citation-sources.store";
+import type { NotebookChatUIMessage } from "@/types";
 
 export interface InlineCitationResponseProps {
   rawText: string;

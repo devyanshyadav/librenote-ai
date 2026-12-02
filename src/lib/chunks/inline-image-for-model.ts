@@ -45,7 +45,9 @@ async function toDataUrl(imageUrl: string): Promise<string | null> {
   }
 }
 
-async function toModelImageFile(imageUrl: string): Promise<ModelImageFile | null> {
+async function toModelImageFile(
+  imageUrl: string,
+): Promise<ModelImageFile | null> {
   const dataUrl = await toDataUrl(imageUrl);
   if (!dataUrl) {
     return null;

@@ -1,9 +1,9 @@
 "use client";
 
-import { NotebookCard } from "@/components/dashboard/notebook-card";
-import { useNotebooks } from "@/tanstack/queries/notebook.query";
-import { useDashboardStore } from "@/stores";
 import { Icon } from "@iconify/react";
+import { NotebookCard } from "@/components/dashboard/notebook-card";
+import { useDashboardStore } from "@/stores";
+import { useNotebooks } from "@/tanstack/queries/notebook.query";
 
 import type { NotebookListItem } from "@/types";
 

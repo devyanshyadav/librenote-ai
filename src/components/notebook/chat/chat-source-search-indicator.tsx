@@ -20,7 +20,8 @@ export function ChatSourceSearchIndicator({
   const readySources = useMemo(
     () =>
       notebookSources.filter(
-        (source: NotebookSourceListItem) => source.isSelected && source.ingestStatus === "ready",
+        (source: NotebookSourceListItem) =>
+          source.isSelected && source.ingestStatus === "ready",
       ),
     [notebookSources],
   );

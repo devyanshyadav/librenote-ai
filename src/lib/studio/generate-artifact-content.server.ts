@@ -3,10 +3,7 @@ import { generateStructuredOutput } from "@/lib/ai/generate-structured-output";
 import type { getArtifactConfig } from "@/lib/studio/artifact-registry";
 import { validateMermaidCode } from "@/lib/studio/mermaid-validate.server";
 import type { StudioJourneyLog } from "@/lib/studio/studio-journey-log";
-import type {
-  StudioGeneratedArtifactType,
-  VisualFlowContent,
-} from "@/types";
+import type { StudioGeneratedArtifactType, VisualFlowContent } from "@/types";
 
 const MAX_OUTPUT_VALIDATION_ATTEMPTS = 5;
 

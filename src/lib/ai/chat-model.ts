@@ -3,8 +3,8 @@ import {
   type OpenRouterChatSettings,
 } from "@openrouter/ai-sdk-provider";
 import { createFallback } from "ai-fallback";
-import { CHAT_FALLBACK_MODEL_ID, CHAT_MODEL_ID } from "@/lib/constants";
 import { getOpenRouterApiKey } from "@/lib/ai/openrouter-config";
+import { CHAT_FALLBACK_MODEL_ID, CHAT_MODEL_ID } from "@/lib/constants";
 
 const CHAT_SETTINGS = {
   parallelToolCalls: true,

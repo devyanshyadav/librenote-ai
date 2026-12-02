@@ -1,21 +1,21 @@
 "use client";
 
 import {
+  Check,
   Copy,
   Download,
   RotateCcw,
   ZoomIn,
   ZoomOut,
-  Check,
 } from "lucide-react";
 import mermaid from "mermaid";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ClipboardButton } from "@/components/notebook/chat/clipboard-button";
 import { Button } from "@/components/ui/button";
 import { FetchLoader } from "@/components/ui/fetch-loader";
 import { useZoomPan } from "@/hooks/use-zoom-pan";
 import type { VisualFlowContent } from "@/types";
-import { ClipboardButton } from "@/components/notebook/chat/clipboard-button";
 
 class DiagramDebouncer {
   private timeoutId: NodeJS.Timeout | null = null;
@@ -268,10 +268,7 @@ export function VisualFlowViewer({ content }: { content: VisualFlowContent }) {
         ) : null}
 
         {!error && !isInitialized ? (
-          <FetchLoader
-            text="Rendering diagram..."
-            size="md"
-          />
+          <FetchLoader text="Rendering diagram..." size="md" />
         ) : null}
 
         <div

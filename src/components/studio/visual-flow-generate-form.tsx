@@ -1,10 +1,10 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import type { StudioGenerateFormHandle } from "@/components/studio/studio-generate-form.types";
-import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@iconify/react";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
   DEFAULT_VISUAL_FLOW_DIAGRAM_TYPE,

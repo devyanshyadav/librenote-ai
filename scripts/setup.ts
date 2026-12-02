@@ -12,8 +12,8 @@
  */
 
 import { spawn, spawnSync } from "node:child_process";
-import { createConnection } from "node:net";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createConnection } from "node:net";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import postgres from "postgres";
@@ -123,7 +123,9 @@ class SetupUi {
 
   fail(message: string): never {
     this.finish(false);
-    console.error(`\n  ${palette.red}${palette.bold}Setup failed${palette.reset}`);
+    console.error(
+      `\n  ${palette.red}${palette.bold}Setup failed${palette.reset}`,
+    );
     console.error(`  ${message}\n`);
     process.exit(1);
   }
@@ -631,13 +633,9 @@ async function waitForApp(url: string) {
 }
 
 function buildApp() {
-  runStep(
-    "Building application",
-    "production build",
-    "bun",
-    ["run", "build"],
-    { NODE_ENV: "production" },
-  );
+  runStep("Building application", "production build", "bun", ["run", "build"], {
+    NODE_ENV: "production",
+  });
 }
 
 async function startProductionServer() {
@@ -682,9 +680,7 @@ function printNextSteps(options: {
   skipSupabase: boolean;
   hasOpenRouter: boolean;
 }) {
-  const lines = [
-    `${palette.cyan}${APP_URL}${palette.reset}  App`,
-  ];
+  const lines = [`${palette.cyan}${APP_URL}${palette.reset}  App`];
 
   if (!options.skipSupabase) {
     lines.push(
@@ -707,8 +703,7 @@ function printNextSteps(options: {
 async function main() {
   const skipSupabase = process.argv.includes("--skip-supabase");
   const noStart =
-    process.argv.includes("--no-dev") ||
-    process.argv.includes("--no-start");
+    process.argv.includes("--no-dev") || process.argv.includes("--no-start");
   const shouldStartApp = !skipSupabase && !noStart;
 
   ui.banner(
@@ -752,7 +747,9 @@ async function main() {
   if (hasOpenRouter) {
     ui.note("OpenRouter API key found");
   } else {
-    ui.note("OpenRouter optional — add OPENROUTER_API_KEY when you need AI features");
+    ui.note(
+      "OpenRouter optional — add OPENROUTER_API_KEY when you need AI features",
+    );
   }
 
   if (shouldStartApp) {

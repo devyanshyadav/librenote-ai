@@ -1,7 +1,7 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { Icon } from "@iconify/react";
+import { Check } from "lucide-react";
 import { forwardRef, useImperativeHandle, useState } from "react";
 import type { StudioGenerateFormHandle } from "@/components/studio/studio-generate-form.types";
 import { Label } from "@/components/ui/label";

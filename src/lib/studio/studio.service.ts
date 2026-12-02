@@ -1,9 +1,10 @@
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { type StudioArtifact, studioArtifacts } from "@/db/schema";
-import { generateArtifactContent } from "@/lib/studio/generate-artifact-content.server";
+import { assertNotebookOwner } from "@/lib/notebooks/notebook.service";
 import { getArtifactConfig } from "@/lib/studio/artifact-registry";
 import { synthesizeAudioOverviewFile } from "@/lib/studio/audio-overview.service";
+import { generateArtifactContent } from "@/lib/studio/generate-artifact-content.server";
 import { normalizeNoteBodyForCreate } from "@/lib/studio/note-content.utils";
 import { getNotebookBrief } from "@/lib/studio/notebook-context.service";
 import { isStudioArtifactGenerationTimedOut } from "@/lib/studio/studio-artifact-status";
@@ -13,7 +14,6 @@ import {
   summarizeFlashcardsOutputForLog,
   summarizeNotebookBriefForLog,
 } from "@/lib/studio/studio-journey-log-details";
-import { assertNotebookOwner } from "@/lib/notebooks/notebook.service";
 import type {
   AudioOverviewContent,
   AudioOverviewScript,

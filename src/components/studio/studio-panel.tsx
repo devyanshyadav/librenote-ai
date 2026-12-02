@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import {
   ChevronLeft,
   EllipsisVertical,
@@ -8,7 +9,6 @@ import {
   Minimize2,
   Printer,
 } from "lucide-react";
-import { Icon } from "@iconify/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { StudioArtifactListItem } from "@/components/studio/studio-artifact-list-item";
@@ -47,7 +47,12 @@ import {
   useStudioArtifact,
   useStudioArtifacts,
 } from "@/tanstack/queries/studio.query";
-import type { NotebookSourceListItem, StudioArtifactListItem as StudioArtifactListItemType, StudioArtifactSlug, StudioGenerateOptions } from "@/types";
+import type {
+  NotebookSourceListItem,
+  StudioArtifactListItem as StudioArtifactListItemType,
+  StudioArtifactSlug,
+  StudioGenerateOptions,
+} from "@/types";
 import { Badge } from "../ui/badge";
 
 export function StudioPanel({ notebookId }: { notebookId: string }) {
@@ -63,7 +68,10 @@ export function StudioPanel({ notebookId }: { notebookId: string }) {
   const processingIdsRef = useRef<Set<string>>(new Set());
 
   const readySources = useMemo(
-    () => sources.filter((source: NotebookSourceListItem) => source.ingestStatus === "ready"),
+    () =>
+      sources.filter(
+        (source: NotebookSourceListItem) => source.ingestStatus === "ready",
+      ),
     [sources],
   );
 
@@ -373,37 +381,37 @@ export function StudioArtifactViewHeader({
             </Button>
           ) : null}
 
-      {!isFullscreen && (
+          {!isFullscreen && (
             <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button variant="ghost" size="icon">
-                <EllipsisVertical className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-36">
-              <DropdownMenuItem onClick={handleShare} className="gap-2">
-                <Link2 className="size-3.5" />
-                Share
-              </DropdownMenuItem>
-              {activeListItem.type === "report" ? (
-                <DropdownMenuItem
-                  onClick={() => {
-                    const printUrl = `/notebook/artifact/${activeListItem.id}?print=1`;
-                    if (!window.open(printUrl, "_blank")) {
-                      toast.error(
-                        "Pop-up blocked. Allow pop-ups to print the report.",
-                      );
-                    }
-                  }}
-                  className="gap-2"
-                >
-                  <Printer className="size-3.5" />
-                  Print
+              <DropdownMenuTrigger>
+                <Button variant="ghost" size="icon">
+                  <EllipsisVertical className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-36">
+                <DropdownMenuItem onClick={handleShare} className="gap-2">
+                  <Link2 className="size-3.5" />
+                  Share
                 </DropdownMenuItem>
-              ) : null}
-            </DropdownMenuContent>
-          </DropdownMenu>
-      )}
+                {activeListItem.type === "report" ? (
+                  <DropdownMenuItem
+                    onClick={() => {
+                      const printUrl = `/notebook/artifact/${activeListItem.id}?print=1`;
+                      if (!window.open(printUrl, "_blank")) {
+                        toast.error(
+                          "Pop-up blocked. Allow pop-ups to print the report.",
+                        );
+                      }
+                    }}
+                    className="gap-2"
+                  >
+                    <Printer className="size-3.5" />
+                    Print
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </SidebarMenuItem>
     </SidebarMenu>

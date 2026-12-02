@@ -1,9 +1,19 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import { FileText, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { FetchLoader } from "@/components/ui/fetch-loader";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -13,7 +23,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { useResumeSourceIngest } from "@/hooks/use-resume-source-ingest";
-import { FetchLoader } from "@/components/ui/fetch-loader";
 import { useCitationStore } from "@/stores/citation.store";
 import {
   useNotebookSources,
@@ -23,17 +32,6 @@ import {
 import type { NotebookSourceListItem } from "@/types";
 import { SidebarAddSourceInput } from "./sidebar-add-source-input";
 import { SourceTypeIcon } from "./source-type-icon";
-import { Icon } from "@iconify/react";
-
-import { useState } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 
 function getSourceSubtitle(source: NotebookSourceListItem): string | null {
   const metadata = source.metadata;
@@ -153,8 +151,11 @@ export function SourcesPanel({ notebookId }: { notebookId: string }) {
   const [sortBy, setSortBy] = useState<SortOption>("recent");
 
   const allSelected =
-    sources.length > 0 && sources.every((source: NotebookSourceListItem) => source.isSelected);
-  const someSelected = sources.some((source: NotebookSourceListItem) => source.isSelected);
+    sources.length > 0 &&
+    sources.every((source: NotebookSourceListItem) => source.isSelected);
+  const someSelected = sources.some(
+    (source: NotebookSourceListItem) => source.isSelected,
+  );
 
   useEffect(() => {
     if (selectAllRef.current) {

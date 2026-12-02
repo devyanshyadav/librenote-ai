@@ -1,9 +1,9 @@
 import type { User } from "@supabase/supabase-js";
+import { toUserFacingError } from "@/lib/app-error";
 import { commitSourceIngest } from "@/lib/sources/source-ingest/commit";
 import { resolveDocumentIngestProfile } from "@/lib/sources/source-ingest/document-profiles";
 import { resolveSourceTitle } from "@/lib/sources/source-ingest/types";
 import { uploadSourceBuffer } from "@/lib/sources/source-ingest/upload-source-buffer";
-import { toUserFacingError } from "@/lib/app-error";
 import type { CreatePendingSourceResult } from "@/utils/sources/ingest-source";
 import { getFileExtension } from "@/utils/sources/source-file";
 

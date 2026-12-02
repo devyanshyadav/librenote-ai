@@ -154,7 +154,10 @@ export function getErrorMessage(
     const trimmed = error.message.trim();
     if (trimmed.startsWith("{")) {
       try {
-        const parsed = JSON.parse(trimmed) as { error?: string; message?: string };
+        const parsed = JSON.parse(trimmed) as {
+          error?: string;
+          message?: string;
+        };
         if (parsed.error?.trim()) return parsed.error.trim();
         if (parsed.message?.trim()) return parsed.message.trim();
       } catch {

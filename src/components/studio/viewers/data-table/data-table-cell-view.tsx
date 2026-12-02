@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,6 @@ import {
 } from "@/lib/studio/data-table-utils";
 import { cn } from "@/lib/utils";
 import type { DataTableCell } from "@/types";
-import { ExternalLink } from "lucide-react";
 
 export function DataTableCellView({
   cell,

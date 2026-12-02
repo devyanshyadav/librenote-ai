@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import { Download, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -8,7 +9,6 @@ import { downloadNoteAsText } from "@/lib/studio/note-content.utils";
 import { useUpdateStudioNote } from "@/tanstack/queries/studio.query";
 import type { NoteContent, StudioArtifactViewMode } from "@/types";
 import { NoteEditor } from "./note-editor";
-import { Icon } from "@iconify/react";
 
 export function NoteViewer({
   artifactId,

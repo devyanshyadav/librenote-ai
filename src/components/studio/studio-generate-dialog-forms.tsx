@@ -1,19 +1,19 @@
 "use client";
 
-import {  useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AudioOverviewGenerateForm } from "@/components/studio/audio-overview-generate-form";
 import { DataTableGenerateForm } from "@/components/studio/data-table-generate-form";
 import { FlashcardsGenerateForm } from "@/components/studio/flashcards-generate-form";
 import { MindMapGenerateForm } from "@/components/studio/mind-map-generate-form";
 import { QuizGenerateForm } from "@/components/studio/quiz-generate-form";
 import { ReportGenerateForm } from "@/components/studio/report-generate-form";
-import { VisualFlowGenerateForm } from "@/components/studio/visual-flow-generate-form";
 import type {
   StudioGenerateFormComponent,
   StudioGenerateFormEntry,
   StudioGenerateFormHandle,
   StudioGenerateFormProps,
 } from "@/components/studio/studio-generate-form.types";
+import { VisualFlowGenerateForm } from "@/components/studio/visual-flow-generate-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";

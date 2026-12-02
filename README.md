@@ -27,24 +27,25 @@
 
 ## Why LibreNote AI?
 
-If you like the *idea* of NotebookLM but want ownership of your data, choice of AI models, and the freedom to self-host — LibreNote AI is built for that.
+If you like the _idea_ of NotebookLM but want ownership of your data, choice of AI models, and the freedom to self-host — LibreNote AI is built for that.
 
-| | NotebookLM (Gemini) | LibreNote AI |
-|---|---------------------|--------------|
-| **Hosting** | Google-hosted | Self-hosted — your machine or your server |
-| **Data privacy** | Processed in Google's cloud | Your Postgres, your Supabase, your API keys |
-| **AI models** | Google Gemini only | Any model on [OpenRouter](https://openrouter.ai) (Claude, GPT, Gemini, Llama, …) |
-| **Audio overviews** | Google-hosted, usage limits apply | Podcast-style audio you generate on your stack |
-| **Studio artifacts** | Limited set, closed product | 8 types: mind maps, flashcards, quizzes, reports, data tables, diagrams, audio, notes |
-| **Open source** | Closed | MIT — inspect, fork, extend |
-| **Multi-user** | Tied to Google account | Self-hosted auth with per-user data isolation |
-| **Setup** | Sign in with Google | One command: `bun run setup` |
+|                      | NotebookLM (Gemini)               | LibreNote AI                                                                          |
+| -------------------- | --------------------------------- | ------------------------------------------------------------------------------------- |
+| **Hosting**          | Google-hosted                     | Self-hosted — your machine or your server                                             |
+| **Data privacy**     | Processed in Google's cloud       | Your Postgres, your Supabase, your API keys                                           |
+| **AI models**        | Google Gemini only                | Any model on [OpenRouter](https://openrouter.ai) (Claude, GPT, Gemini, Llama, …)      |
+| **Audio overviews**  | Google-hosted, usage limits apply | Podcast-style audio you generate on your stack                                        |
+| **Studio artifacts** | Limited set, closed product       | 8 types: mind maps, flashcards, quizzes, reports, data tables, diagrams, audio, notes |
+| **Open source**      | Closed                            | MIT — inspect, fork, extend                                                           |
+| **Multi-user**       | Tied to Google account            | Self-hosted auth with per-user data isolation                                         |
+| **Setup**            | Sign in with Google               | One command: `bun run setup`                                                          |
 
 ---
 
 ## What you can do
 
 ### Add sources
+
 Bring in the material you already work with:
 
 - **Documents** — PDF, Word, spreadsheets, plain text, Markdown
@@ -54,21 +55,24 @@ Bring in the material you already work with:
 - **Notes** — paste text directly
 
 ### Chat with your sources
+
 Ask questions and get answers **grounded in your uploads**, with inline citations that jump back to the exact passage.
 
 ### Studio — turn research into outputs
-| Artifact | What it's for |
-|----------|----------------|
-| **Mind map** | Visual map of concepts and connections |
-| **Flashcards** | Study cards from your material |
-| **Quiz** | Test yourself on what you read |
-| **Report** | Structured write-up with charts |
-| **Data table** | Comparisons, timelines, metrics |
-| **Diagrams** | Mermaid flowcharts, sequence, ER, Gantt, and 20+ diagram types |
-| **Audio overview** | Podcast-style summary you can listen to |
-| **Note** | Rich notes pinned to your notebook |
+
+| Artifact           | What it's for                                                  |
+| ------------------ | -------------------------------------------------------------- |
+| **Mind map**       | Visual map of concepts and connections                         |
+| **Flashcards**     | Study cards from your material                                 |
+| **Quiz**           | Test yourself on what you read                                 |
+| **Report**         | Structured write-up with charts                                |
+| **Data table**     | Comparisons, timelines, metrics                                |
+| **Diagrams**       | Mermaid flowcharts, sequence, ER, Gantt, and 20+ diagram types |
+| **Audio overview** | Podcast-style summary you can listen to                        |
+| **Note**           | Rich notes pinned to your notebook                             |
 
 ### Keep control
+
 - Sources, embeddings, and chat history live in **your** database
 - File uploads go to **your** storage
 - No vendor lock-in on which AI model you use
@@ -119,11 +123,11 @@ LibreNote AI is built around **notebooks and sources** — not one-off chats. Yo
 
 ## Privacy at a glance
 
-| What | Where it lives |
-|------|----------------|
-| Uploaded files | Your Supabase Storage |
-| Text & embeddings | Your Postgres database |
-| API keys | Your `.env.local` file (never committed to git) |
+| What              | Where it lives                                        |
+| ----------------- | ----------------------------------------------------- |
+| Uploaded files    | Your Supabase Storage                                 |
+| Text & embeddings | Your Postgres database                                |
+| API keys          | Your `.env.local` file (never committed to git)       |
 | Other users' data | Isolated — each account only sees their own notebooks |
 
 ---
@@ -153,4 +157,4 @@ LibreNote AI is released under the [MIT License](LICENSE). You may use, modify, 
 
 **Attribution:** If you fork, redistribute, or build on this project, please credit the original source — see **[ATTRIBUTION.md](ATTRIBUTION.md)** for suggested wording and trademark notes.
 
-*NotebookLM and Google Gemini are trademarks of Google LLC. LibreNote AI is an independent open-source project and is not affiliated with or endorsed by Google.*
+_NotebookLM and Google Gemini are trademarks of Google LLC. LibreNote AI is an independent open-source project and is not affiliated with or endorsed by Google._

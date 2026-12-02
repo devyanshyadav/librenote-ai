@@ -4,11 +4,11 @@ import {
   Background,
   Controls,
   Handle,
+  type Node,
+  type NodeProps,
   Position,
   ReactFlow,
   useReactFlow,
-  type Node,
-  type NodeProps,
 } from "@xyflow/react";
 import { ChevronLeft, ChevronRight, MessageSquareQuote, X } from "lucide-react";
 import {
@@ -22,7 +22,6 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import {
   buildBranchPrompt,
   buildMindMapElements,
@@ -33,6 +32,7 @@ import {
   MIND_MAP_SOURCE_COLORS,
   type MindMapFlowNodeData,
 } from "@/lib/studio/mind-map-utils";
+import { cn } from "@/lib/utils";
 import { useCitationStore } from "@/stores/citation.store";
 import { useNotebookChatStore } from "@/stores/notebook-chat.store";
 import type {

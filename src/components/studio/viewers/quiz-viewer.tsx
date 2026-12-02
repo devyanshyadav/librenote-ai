@@ -32,10 +32,10 @@ import {
   buildQuizSourceFilterOptions,
   buildWrongAnswerChatPrompt,
   createQuizDeck,
-  shuffleQuestionIndices,
   type QuizFilterId,
   type QuizQuestionItem,
   type QuizSourceRef,
+  shuffleQuestionIndices,
 } from "@/lib/studio/quiz-study";
 import {
   getQuizAccuracy,
@@ -43,9 +43,9 @@ import {
   getQuizRank,
   type QuizAnswer,
 } from "@/lib/studio/quiz-utils";
+import { cn } from "@/lib/utils";
 import { useCitationStore } from "@/stores/citation.store";
 import { useNotebookChatStore } from "@/stores/notebook-chat.store";
-import { cn } from "@/lib/utils";
 import type { QuizContent, StudioArtifactViewMode } from "@/types";
 
 type QuizGameState = "welcome" | "playing" | "summary";

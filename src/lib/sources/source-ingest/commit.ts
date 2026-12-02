@@ -8,11 +8,11 @@ import {
 import type { SourceIngestCommitInput } from "@/lib/sources/source-ingest/types";
 import { createClient } from "@/lib/supabase/server";
 import type { SourceMetadata } from "@/types";
-import {
-  createPendingSource,
-  type CreatePendingSourceResult,
-} from "@/utils/sources/ingest-source";
 import { uploadIngestFigureImages } from "@/utils/documents/pdf-document";
+import {
+  type CreatePendingSourceResult,
+  createPendingSource,
+} from "@/utils/sources/ingest-source";
 
 export async function commitSourceIngest(
   userId: string,

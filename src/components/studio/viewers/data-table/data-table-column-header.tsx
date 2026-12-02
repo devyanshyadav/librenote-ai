@@ -10,8 +10,8 @@ import {
   FileText,
   Gauge,
   Hash,
-  Tag,
   type LucideIcon,
+  Tag,
 } from "lucide-react";
 import type { DataTableColumn, DataTableColumnKind } from "@/types";
 

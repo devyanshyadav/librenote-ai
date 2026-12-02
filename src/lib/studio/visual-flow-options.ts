@@ -12,7 +12,7 @@ export const getDiagramExampleTool = tool({
   }),
   execute: async ({ diagramType }) => {
     const knowledge: Record<string, { rules: string; examples: string[] }> = {
-     // ───────────────────────────────────────────────
+      // ───────────────────────────────────────────────
       // FLOWCHART
       // ───────────────────────────────────────────────
       flowchart: {
@@ -95,7 +95,7 @@ GOTCHAS & CRITICAL RULES (AVOID FATAL ERRORS)
         Payment -- "PayPal" --> PP["PayPal API"]
     end
     Stripe --> Success(["Order Complete"])
-    PP --> Success`
+    PP --> Success`,
         ],
       },
 
@@ -1526,7 +1526,7 @@ GOTCHA:
       Marketing`,
         ],
       },
-     // ───────────────────────────────────────────────
+      // ───────────────────────────────────────────────
       // SANKEY
       // ───────────────────────────────────────────────
       sankey: {

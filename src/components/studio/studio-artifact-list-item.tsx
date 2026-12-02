@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronRight, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { Icon } from "@iconify/react";
+import { ChevronRight, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import {
   formatStudioArtifactType,
@@ -23,8 +23,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import { getStudioArtifactStatus } from "@/lib/studio/studio-artifact-status";
+import { cn } from "@/lib/utils";
 import type { StudioArtifactListItem as StudioArtifactListItemType } from "@/types";
 import { Badge } from "../ui/badge";
 
@@ -102,7 +102,9 @@ export function StudioArtifactListItem({
             <p
               className={cn(
                 "truncate text-xs capitalize",
-                isFailed || isTimedOut ? "text-destructive" : "text-muted-foreground",
+                isFailed || isTimedOut
+                  ? "text-destructive"
+                  : "text-muted-foreground",
               )}
             />
           </div>
@@ -114,11 +116,7 @@ export function StudioArtifactListItem({
         />
 
         <div className="relative flex shrink-0 items-center gap-2 pr-0.5 group-data-[collapsible=icon]:hidden">
-          <Badge
-            variant={
-              isFailed || isTimedOut ? "destructive" : "secondary"
-            }
-          >
+          <Badge variant={isFailed || isTimedOut ? "destructive" : "secondary"}>
             {subtitle}
           </Badge>
           {isProcessing ? (

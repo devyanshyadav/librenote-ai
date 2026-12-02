@@ -2,6 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import { useEffect, useRef, useState } from "react";
+import { getStudioArtifactIcon } from "@/components/studio/studio-config";
 import {
   STUDIO_GENERATE_FORMS,
   type StudioGenerateFormHandle,
@@ -23,7 +24,6 @@ import type {
   StudioGenerateOptions,
 } from "@/types";
 import { STUDIO_ARTIFACT_SLUG_TO_TYPE } from "@/types";
-import { getStudioArtifactIcon } from "@/components/studio/studio-config";
 
 function getInitialSourceIds(sources: NotebookSourceListItem[]) {
   const selected = sources

@@ -1,14 +1,14 @@
 import { z } from "zod";
 import {
-  dataTableCellSchema,
-  dataTableColumnDefSchema,
-  dataTableColumnSchema,
-  dataTableContentSchema,
   type DataTableBadgeTone,
   type DataTableCell,
   type DataTableColumn,
   type DataTableContent,
   type DataTableRow,
+  dataTableCellSchema,
+  type dataTableColumnDefSchema,
+  dataTableColumnSchema,
+  dataTableContentSchema,
 } from "@/types";
 
 export type DataTableSourceRef = {

@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
-import { MessageResponse } from "@/components/ai-elements/message";
 import {
   CheckCircle,
   ChevronLeft,
@@ -13,16 +11,18 @@ import {
   RotateCcw,
   Trophy,
 } from "lucide-react";
+import { motion } from "motion/react";
 import {
+  type ComponentType,
+  type ReactNode,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
-  type ComponentType,
-  type ReactNode,
 } from "react";
 import { toast } from "sonner";
+import { MessageResponse } from "@/components/ai-elements/message";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -34,28 +34,28 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  buildSourceFilterOptions,
   buildFlashcardChatPrompt,
+  buildSourceFilterOptions,
   buildStudyQueue,
   createDeck,
   createEmptySessionStats,
   defaultProgress,
   FLASHCARD_EMOJI_RATINGS,
-  getRatingToastMessage,
-  loadFlashcardProgress,
-  saveFlashcardProgress,
-  scheduleReview,
-  shuffleIndices,
   type FlashcardDeckItem,
   type FlashcardFilterId,
   type FlashcardProgress,
   type FlashcardRating,
   type FlashcardSessionStats,
   type FlashcardSourceRef,
+  getRatingToastMessage,
+  loadFlashcardProgress,
+  saveFlashcardProgress,
+  scheduleReview,
+  shuffleIndices,
 } from "@/lib/studio/flashcard-study";
+import { cn } from "@/lib/utils";
 import { useCitationStore } from "@/stores/citation.store";
 import { useNotebookChatStore } from "@/stores/notebook-chat.store";
-import { cn } from "@/lib/utils";
 import type { FlashcardsContent, StudioArtifactViewMode } from "@/types";
 
 const STACK_VISIBLE_RANGE = 3;
